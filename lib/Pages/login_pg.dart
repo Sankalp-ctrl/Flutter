@@ -1,7 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test_app/utils/routes.dart';
 
-class LoginPg extends StatelessWidget {
+class LoginPg extends StatefulWidget {
+  @override
+  State<LoginPg> createState() => _LoginPgState();
+}
+
+class _LoginPgState extends State<LoginPg> {
+  String name = "";
+  bool changeButton = false;
+
   @override
   Widget build(BuildContext context) {
     return Material(
@@ -9,10 +17,14 @@ class LoginPg extends StatelessWidget {
       child: SingleChildScrollView(
         child: Column(
           children: [
-            Image.asset("assets/image/login_image.png", fit: BoxFit.cover,height: 500,),
+            Image.asset(
+              "assets/image/login_image.png",
+              fit: BoxFit.cover,
+              height: 500,
+            ),
             SizedBox(height: 20.0),
             Text(
-              "Welcome",
+              "Welcome $name",
               style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
             ),
             Padding(
@@ -27,6 +39,10 @@ class LoginPg extends StatelessWidget {
                       hintText: "Enter Username",
                       labelText: "Username",
                     ),
+                    onChanged: (value) {
+                      name = value;
+                      setState(() {});
+                    },
                   ),
                   TextFormField(
                     obscureText: true,
@@ -36,15 +52,47 @@ class LoginPg extends StatelessWidget {
                     ),
                   ),
                   SizedBox(height: 40.0),
-                  ElevatedButton(
-                    style: TextButton.styleFrom(
-                      minimumSize: Size(150 , 40)
-                    ),
-                    child: Text("Login"),
-                    onPressed: () {
-                    Navigator.pushNamed(context,MyRoutes.HomeRoute);
+
+                  InkWell(
+                    onTap: () async {
+                      setState(() {
+                        changeButton = true;
+                      });
+
+                      await Future.delayed(Duration(seconds: 1));
+                      Navigator.pushNamed(context, MyRoutes.HomeRoute);
                     },
+                    child: AnimatedContainer(
+                      duration: Duration(seconds: 1),
+                      width: changeButton ? 50 : 150,
+                      height: 50,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: Colors.deepPurple,
+                        borderRadius: BorderRadius.circular(
+                          changeButton ? 20 : 8,
+                        ),
+                      ),
+                      child: changeButton
+                          ? Icon(Icons.done, color: Colors.white)
+                          : Text(
+                              "Login",
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 18,
+                              ),
+                            ),
+                    ),
                   ),
+
+                  // ElevatedButton(
+                  //   style: TextButton.styleFrom(minimumSize: Size(150, 40)),
+                  //   child: Text("Login"),
+                  //   onPressed: () {
+                  //     Navigator.pushNamed(context, MyRoutes.HomeRoute);
+                  //   },
+                  // ),
                 ],
               ),
             ),
