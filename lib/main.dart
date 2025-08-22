@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test_app/pages/login_pg.dart';
+import 'package:flutter_test_app/utils/routes.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'pages/homepg.dart';
 void main() {
@@ -22,8 +23,8 @@ return MaterialApp(
     primarySwatch: Colors.deepPurple
     ),
     routes: {
-      "/home" :(context) => Homepg(),
-      "/login" :(context) => LoginPg(),
+      MyRoutes.HomeRoute :(context) => Homepg(),
+      MyRoutes.loginRoute :(context) => LoginPg(),
     },
     );
   }
