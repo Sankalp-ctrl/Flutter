@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_test_app/Pages/homepg.dart';
-import 'package:flutter_test_app/Pages/login_pg.dart';
-
+import 'package:flutter_test_app/pages/login_pg.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'pages/homepg.dart';
 void main() {
   runApp(Myapp());
 }
@@ -12,15 +12,16 @@ class Myapp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
 return MaterialApp(
-  home:Homepg(),
+  home:LoginPg(),
   themeMode: ThemeMode.light,
-  theme:ThemeData(primarySwatch:Colors.deepPurple ) ,
+  theme:ThemeData(
+  primarySwatch:Colors.deepPurple,
+  fontFamily: GoogleFonts.lato().fontFamily,
+  ) ,
   darkTheme: ThemeData(
     primarySwatch: Colors.deepPurple
     ),
-    
     routes: {
-      "/" : (context) => LoginPg(),
       "/home" :(context) => Homepg(),
       "/login" :(context) => LoginPg(),
     },
